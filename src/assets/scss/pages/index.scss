@@ -1,0 +1,129 @@
+@use '../abstracts' as *;
+
+.hero {
+	text-align: center;
+	padding: 2rem 1rem 3rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+
+	@include tablette {
+		padding: 3rem 1rem 4rem;
+	}
+
+	&__visuel:empty {
+		display: none;
+	}
+
+	&__content {
+		max-width: 620px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	&__title {
+		// font-family: ;
+		font-size: 2rem;
+		color: $color-text;
+
+		@include tablette {
+			font-size: 2.5rem;
+		}
+	}
+
+	&__description {
+		font-size: 1rem;
+		color: $color-text-secondary;
+		max-width: 500px;
+
+		@include tablette {
+			font-size: 1rem;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		width: 100%;
+		max-width: 320px;
+		margin-top: 0.5rem;
+
+		@include tablette {
+			flex-direction: row;
+			justify-content: center;
+			width: auto;
+			max-width: none;
+		}
+	}
+}
+
+.concept {
+	padding: 2.5rem 0 1rem;
+	border-top: 1px solid $color-border;
+
+	&__heading {
+		// font-family: ;
+		font-size: 1.5rem;
+		text-align: center;
+		margin-bottom: 2rem;
+		color: $color-text;
+
+		@include tablette {
+			font-size: 1.5rem;
+		}
+	}
+}
+
+.steps {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+
+	@include tablette {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+	}
+
+	&__item {
+		@include card-surface;
+		padding: 1.5rem 1.2rem;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	&__number {
+		width: 2rem;
+		height: 2rem;
+		border-radius: 20px;
+		background-color: $color-surface-soft;
+		border: 1px solid $color-border;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: $color-text;
+	}
+
+	&__icon:empty {
+		display: none;
+	}
+
+	&__title {
+		font-size: 1rem;
+		font-weight: 600;
+		color: $color-text;
+	}
+
+	&__text {
+		font-size: 0.9rem;
+		color: $color-text-secondary;
+	}
+}

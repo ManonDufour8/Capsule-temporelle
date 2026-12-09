@@ -1,0 +1,98 @@
+@use '../abstracts' as *;
+
+.form-page {
+	display: flex;
+	justify-content: center;
+}
+
+.form-card {
+	@include card-surface;
+	width: 100%;
+	max-width: 580px;
+	padding: 1.5rem 1.2rem;
+
+	@include tablette {
+		padding: 2rem 2rem;
+	}
+
+	&__header {
+		margin-bottom: 1.5rem;
+	}
+
+	&__title {
+		// font-family: ;
+		font-size: 1.5rem;
+		margin-bottom: 0.3rem;
+		color: $color-text;
+
+		@include tablette {
+			font-size: 1.7rem;
+		}
+	}
+
+	&__subtitle {
+		font-size: 0.9rem;
+		color: $color-text-secondary;
+	}
+}
+
+.capsule-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+
+	&__row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+
+		@include tablette {
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+		}
+	}
+
+	&__group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	&__label {
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: $color-text;
+	}
+
+	&__input, &__select, &__textarea {
+		width: 100%;
+		padding: 0.7rem 0.8rem;
+		background-color: $color-surface;
+		border: 1px solid $color-border;
+		border-radius: 8px;
+		font-size: 0.9rem;
+	}
+
+	&__textarea {
+		resize: vertical;
+		min-height: 120px;
+	}
+
+	&__notice {
+		padding: 0.7rem 1rem;
+		background-color: $color-notice-bg;
+		border: 1px solid $color-notice-border;
+		border-radius: 8px;
+		font-size: 0.8rem;
+		color: $color-text-secondary;
+		text-align: center;
+	}
+
+	&__actions {
+		margin-top: 0.2rem;
+
+		.btn-primary {
+			width: 100%;
+		}
+	}
+}

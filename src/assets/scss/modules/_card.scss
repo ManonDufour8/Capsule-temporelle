@@ -1,0 +1,98 @@
+@use '../abstracts' as *;
+
+.capsule {
+    @include card-surface;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    &__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	&__theme {
+			display: inline-block;
+			padding: 0.2rem 0.7rem;
+			border-radius: 20px;
+			background-color: $color-theme-bg;
+			color: $color-theme-text;
+			font-size: 0.8rem;
+			font-weight: 600;
+		}
+
+	&__status--scellee,
+	&__status--ouverte {
+		display: inline-block;
+		padding: 0.2rem 0.7rem;
+		border-radius: 20px;
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	&__status--scellee {
+			background-color: $color-sealed-bg;
+			color: $color-sealed-text;
+	}
+
+	&__status--ouverte {
+			background-color: $color-open-bg;
+			color: $color-open-text;
+	}
+
+	&__title {
+			// font-family: ;
+			font-size: 1.2rem;
+			color: $color-text;
+	}
+
+	&__authors {
+			font-size: 0.9rem;
+			color: $color-text-secondary;
+
+			strong {
+				color: $color-text;
+				font-weight: 600;
+			}
+	}
+
+	&__message {
+			padding: 0.8rem;
+			background-color: $color-surface-soft;
+			border-radius: 8px;
+			font-size: 0.9rem;
+			color: $color-text;
+	}
+	&__countdown {
+			padding: 0.7rem 0.9rem;
+			background-color: $color-sealed-bg;
+			border: 1px solid $color-sealed-border;
+			border-radius: 8px;
+			font-size: 0.9rem;
+			font-weight: 500;
+			color: $color-sealed-text;
+	}
+
+	&__footer {
+		margin-top: auto;
+		padding-top: 0.7rem;
+		border-top: 1px solid $color-border;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	&__created {
+		color: $color-text-secondary;
+	}
+
+	&__link {
+		font-weight: 600;
+		color: $color-text;
+	}
+}

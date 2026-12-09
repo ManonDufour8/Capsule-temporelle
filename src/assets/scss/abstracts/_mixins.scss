@@ -1,0 +1,20 @@
+@use "./variables" as *;
+
+@mixin tablette {
+    @media (min-width: 768px) {
+        @content;
+    }
+}
+
+@mixin desktop {
+	@media (min-width: 1024px) {
+	    @content;
+	}
+}
+
+@mixin card-surface {
+	background-color: $color-surface;
+	border: 1px solid $color-border;
+	border-radius: 14px;
+	box-shadow: 0 4px 16px rgba(43, 42, 41, 0.05);
+}

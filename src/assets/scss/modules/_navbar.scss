@@ -1,0 +1,59 @@
+@use '../abstracts' as *;
+
+.site-header {
+	background-color: $color-surface;
+	border-bottom: 1px solid $color-border;
+
+	&__inner {
+		max-width: 1120px;
+		padding: 1rem 1.5rem;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+
+		@include tablette {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			padding: 1rem 2rem;
+		}
+	}
+
+	&__logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	&__icon {
+		width: 5rem;
+	}
+
+}
+
+.site-nav {
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem 1.2rem;
+	}
+
+	&__link {
+		font-size: 0.9rem;
+		color: $color-text-secondary;
+		transition: color 0.2s ease;
+	}
+
+	&__link--cta {
+		display: inline-block;
+		padding: 0.4rem 0.9rem;
+		background-color: $color-surface;
+		border: 1px solid $color-border;
+		border-radius: 8px;
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: $color-text;
+	}
+}

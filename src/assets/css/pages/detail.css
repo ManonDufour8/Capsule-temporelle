@@ -1,0 +1,166 @@
+.detail__titre {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #2b2a29;
+}
+@media (min-width: 768px) {
+  .detail__titre {
+    font-size: 2rem;
+  }
+}
+.detail__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .detail__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+.retour {
+  margin-bottom: 1rem;
+}
+.retour__lien {
+  font-size: 0.9rem;
+  color: #746f6a;
+}
+
+.etat__titre {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #746f6a;
+  margin-bottom: 0.7rem;
+}
+
+.capsule-detail--scellee,
+.capsule-detail--ouverte {
+  background-color: #faf6f1;
+  border: 1px solid #e6e0d8;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(43, 42, 41, 0.05);
+}
+
+.capsule-detail__entete {
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid #e6e0d8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.capsule-detail__icone:empty {
+  display: none;
+}
+.capsule-detail__contenu {
+  padding: 1.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .capsule-detail__contenu {
+    padding: 1.7rem 1.5rem;
+  }
+}
+.capsule-detail__theme {
+  align-self: flex-start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  background-color: #f3ece4;
+  color: #5f5850;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.capsule-detail__titre {
+  font-size: 1.4rem;
+  color: #2b2a29;
+}
+.capsule-detail__auteurs {
+  font-size: 0.9rem;
+  color: #746f6a;
+}
+.capsule-detail__auteurs strong {
+  color: #2b2a29;
+}
+.capsule-detail__decompte {
+  padding: 1.25rem;
+  background-color: #f3efe9;
+  border: 1px solid #e6e0d8;
+  border-radius: 8px;
+  text-align: center;
+}
+.capsule-detail__decompte-texte {
+  font-size: 0.8rem;
+  color: #746f6a;
+  margin-bottom: 0.2rem;
+}
+.capsule-detail__decompte-duree {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #2b2a29;
+}
+.capsule-detail__date-ouverture {
+  font-size: 0.85rem;
+  color: #746f6a;
+  margin-top: 0.2rem;
+}
+.capsule-detail__date-creation {
+  font-size: 0.85rem;
+  color: #746f6a;
+}
+.capsule-detail__verrou {
+  padding: 1.2rem;
+  background-color: #f3eff7;
+  border: 1px solid #e0d7ea;
+  border-radius: 8px;
+  text-align: center;
+  color: #65597a;
+}
+.capsule-detail__verrou-icone:empty {
+  display: none;
+}
+.capsule-detail__verrou-titre {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.capsule-detail__verrou-texte {
+  font-size: 0.8rem;
+}
+.capsule-detail__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #e6e0d8;
+  border-bottom: 1px solid #e6e0d8;
+  font-size: 0.8rem;
+  color: #746f6a;
+}
+.capsule-detail__message-bloc {
+  padding: 1.15rem;
+  background-color: #f3efe9;
+  border-radius: 8px;
+}
+.capsule-detail__message {
+  font-size: 1rem;
+  color: #2b2a29;
+}
+
+.capsule-detail--scellee .capsule-detail__entete {
+  background-color: #f3eff7;
+  color: #65597a;
+}
+
+.capsule-detail--ouverte .capsule-detail__entete {
+  background-color: #eaf5ee;
+  color: #3d6d52;
+}
+
+/*# sourceMappingURL=detail.css.map */
