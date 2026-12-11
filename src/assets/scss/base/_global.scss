@@ -1,6 +1,8 @@
 @use "../abstracts" as *;
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 
 body {
+    font-family: "Lexend", sans-serif;
     background-color: $bg;
     color: $color-text;
     min-height: 100vh;
@@ -18,5 +20,10 @@ body {
 
     @include tablette {
         padding: 2.5rem 2rem 4rem;
+    }
+
+    @include desktop {
+        max-width: 1200px;
+        padding: 3rem 2.5rem 4.5rem;
     }
 }

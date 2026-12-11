@@ -11,8 +11,10 @@
     padding: 3rem 1rem 4rem;
   }
 }
-.hero__visuel:empty {
-  display: none;
+@media (min-width: 1024px) {
+  .hero {
+    padding: 4rem 1rem 4.5rem;
+  }
 }
 .hero__content {
   max-width: 620px;
@@ -23,7 +25,7 @@
 }
 .hero__title {
   font-size: 2rem;
-  color: #2b2a29;
+  color: #2b0712;
 }
 @media (min-width: 768px) {
   .hero__title {
@@ -32,7 +34,7 @@
 }
 .hero__description {
   font-size: 1rem;
-  color: #746f6a;
+  color: #753b4e;
   max-width: 500px;
 }
 @media (min-width: 768px) {
@@ -59,13 +61,13 @@
 
 .concept {
   padding: 2.5rem 0 1rem;
-  border-top: 1px solid #e6e0d8;
+  border-top: 1px solid #e8bece;
 }
 .concept__heading {
   font-size: 1.5rem;
   text-align: center;
   margin-bottom: 2rem;
-  color: #2b2a29;
+  color: #2b0712;
 }
 @media (min-width: 768px) {
   .concept__heading {
@@ -84,9 +86,14 @@
     gap: 1.5rem;
   }
 }
+@media (min-width: 1024px) {
+  .steps {
+    gap: 2rem;
+  }
+}
 .steps__item {
-  background-color: #faf6f1;
-  border: 1px solid #e6e0d8;
+  background-color: #f8e0e9;
+  border: 1px solid #e8bece;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(43, 42, 41, 0.05);
   padding: 1.5rem 1.2rem;
@@ -100,14 +107,14 @@
   width: 2rem;
   height: 2rem;
   border-radius: 20px;
-  background-color: #f3efe9;
-  border: 1px solid #e6e0d8;
+  background-color: #fff9fb;
+  border: 1px solid #e8bece;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #2b2a29;
+  color: #2b0712;
 }
 .steps__icon:empty {
   display: none;
@@ -115,11 +122,11 @@
 .steps__title {
   font-size: 1rem;
   font-weight: 600;
-  color: #2b2a29;
+  color: #2b0712;
 }
 .steps__text {
   font-size: 0.9rem;
-  color: #746f6a;
+  color: #753b4e;
 }
 
 /*# sourceMappingURL=index.css.map */

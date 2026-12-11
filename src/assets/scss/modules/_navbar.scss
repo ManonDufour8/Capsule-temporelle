@@ -5,29 +5,35 @@
 	border-bottom: 1px solid $color-border;
 
 	&__inner {
-		max-width: 1120px;
-		padding: 1rem 1.5rem;
+		width: 100%;
+		margin: 0 auto;
+		padding: 0.55rem 1rem;
 		display: flex;
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
+		gap: 0.8rem;
 
 		@include tablette {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
-			padding: 1rem 2rem;
+			padding: 0.65rem 1.5rem;
+		}
+
+		@include desktop {
+			padding: 0.7rem 2.5rem;
 		}
 	}
 
 	&__logo {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
 	}
 
 	&__icon {
-		width: 5rem;
+		width: 2.3rem;
+
+		@include desktop {
+			width: 2.6rem;
+		}
 	}
 
 }
@@ -37,23 +43,46 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.7rem 1.2rem;
+		justify-content: flex-end;
+		gap: 0.6rem 1rem;
+
+		@include desktop {
+			gap: 1.5rem;
+		}
 	}
 
 	&__link {
 		font-size: 0.9rem;
 		color: $color-text-secondary;
 		transition: color 0.2s ease;
+
+		@include desktop {
+			font-size: 0.95rem;
+		}
+
+		&:hover {
+			color: $color-text;
+		}
 	}
 
 	&__link--cta {
 		display: inline-block;
 		padding: 0.4rem 0.9rem;
-		background-color: $color-surface;
+		background-color: $color-surface-soft;
 		border: 1px solid $color-border;
 		border-radius: 8px;
 		font-size: 0.9rem;
 		font-weight: 500;
 		color: $color-text;
+		transition: background-color 0.2s ease;
+
+		@include desktop {
+			padding: 0.45rem 1rem;
+			font-size: 0.9rem;
+		}
+
+		&:hover {
+			background-color: $color-accent;
+		}
 	}
 }

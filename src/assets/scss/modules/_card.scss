@@ -7,6 +7,14 @@
     flex-direction: column;
     gap: 0.8rem;
 
+    &--ouverte {
+        border-left: 4px solid $color-open-text;
+    }
+
+    &--scellee {
+        border-left: 4px solid $color-sealed-text;
+    }
+
     &__header {
 		display: flex;
 		align-items: center;
@@ -15,13 +23,40 @@
 	}
 
 	&__theme {
-			display: inline-block;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.35rem;
 			padding: 0.2rem 0.7rem;
 			border-radius: 20px;
 			background-color: $color-theme-bg;
 			color: $color-theme-text;
 			font-size: 0.8rem;
 			font-weight: 600;
+
+			&--souvenir {
+				background-color: #ffdce8;
+				color: #9c1f49;
+				border: 1px solid #f0a8c2;
+			}
+
+			&--objectif {
+				background-color: #fcd9d2;
+				color: #a32b20;
+				border: 1px solid #f0b0a5;
+			}
+
+			&--humour {
+				background-color: #fae6cc;
+				color: #8c5319;
+				border: 1px solid #e6c294;
+			}
+
+			&--défi,
+			&--defi {
+				background-color: #e6e8fb;
+				color: #3f48a8;
+				border: 1px solid #bec3f0;
+			}
 		}
 
 	&__status--scellee,
@@ -44,7 +79,6 @@
 	}
 
 	&__title {
-			// font-family: ;
 			font-size: 1.2rem;
 			color: $color-text;
 	}

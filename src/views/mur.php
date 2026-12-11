@@ -1,20 +1,3 @@
-<?php
-
-$capsules = [
-	[
-		'titre' => 'Nos vacances à Étretat',
-		'auteur' => 'Louise',
-		'destinataire' => 'Sarah',
-		'theme' => 'souvenir',
-		'date_creation' => '2026-11-10',
-		'date_ouverture' => '2027-07-15',
-		'temps_restant' => 'dans 7 mois',
-		'ouverte' => false,
-		'message' => '',
-	],
-];
-?>
-
 <?php ob_start() ?>
 
 <section class="mur-intro">
@@ -27,52 +10,87 @@ $capsules = [
 	<a href="/formulaire" class="btn-primary">Sceller une capsule</a>
 </section>
 
+<!-- Formulaire de filtres -->
+<section class="mur-filters">
+	<form class="mur-filters__form" method="GET" action="/mur">
+		<div class="mur-filters__group">
+			<label for="etat" class="mur-filters__label">État</label>
+			<select id="etat" name="etat" class="mur-filters__select">
+				<option value="">Toutes</option>
+				<option value="scellee" <?php if ($etat == 'scellee') echo 'selected'; ?>>Scellées</option>
+				<option value="ouverte" <?php if ($etat == 'ouverte') echo 'selected'; ?>>Ouvertes</option>
+			</select>
+		</div>
+
+		<div class="mur-filters__group">
+			<label for="destinataire" class="mur-filters__label">Destinataire</label>
+			<input type="text" id="destinataire" name="destinataire" class="mur-filters__input" placeholder="Nom du destinataire" value="<?= htmlspecialchars($destinataire) ?>">
+		</div>
+
+		<div class="mur-filters__actions">
+			<button type="submit" class="btn-primary">Filtrer</button>
+			<?php if (!empty($etat) || !empty($destinataire)) { ?>
+				<a href="/mur" class="btn-secondary">Réinitialiser</a>
+			<?php } ?>
+		</div>
+	</form>
+</section>
+
+<!-- Liste des capsules -->
 <section class="mur">
-	<div class="mur__grid">
+	<?php if (empty($capsules)) { ?>
+		<div class="mur-empty">
+			<p class="mur-empty__text">Aucune capsule trouvée.</p>
+		</div>
+	<?php } else { ?>
+		<div class="mur__grid">
+			<?php foreach ($capsules as $capsule) { ?>
+				<?php $ouverte = estOuverte($capsule->date_ouverture); ?>
+				<article class="capsule">
+					<section class="capsule__header">
+						<span class="capsule__theme capsule__theme--<?= strtolower($capsule->nom_theme) ?>">
+							<?= htmlspecialchars($capsule->nom_theme) ?>
+						</span>
+						<?php if ($ouverte) { ?>
+							<span class="capsule__status--ouverte">Ouverte</span>
+						<?php } else { ?>
+							<span class="capsule__status--scellee">Scellée</span>
+						<?php } ?>
+					</section>
 
-		<?php foreach ($capsules as $capsule) { ?>
-			<article class="capsule">
-				<header class="capsule__header">
-					<span class="capsule__theme"><?= $capsule['theme'] ?></span>
-					<?php if ($capsule['ouverte']) { ?>
-						<span class="capsule__status--ouverte">Ouverte</span>
-					<?php } else { ?>
-						<span class="capsule__status--scellee">Scellée</span>
-					<?php } ?>
-				</header>
+					<h2 class="capsule__title"><?= htmlspecialchars($capsule->titre) ?></h2>
 
-				<h2 class="capsule__title"><?= $capsule['titre'] ?></h2>
-
-				<p class="capsule__authors">
-					Par <strong><?= $capsule['auteur'] ?></strong> &rarr; Pour <strong><?= $capsule['destinataire'] ?></strong>
-				</p>
-
-				<?php if ($capsule['ouverte']) { ?>
-					<p class="capsule__message"><?= $capsule['message'] ?></p>
-				<?php } else { ?>
-					<p class="capsule__countdown">
-						Ouverture <time datetime="<?= $capsule['date_ouverture'] ?>"><?= $capsule['temps_restant'] ?></time>
+					<p class="capsule__authors">
+						Par <strong><?= htmlspecialchars($capsule->auteur) ?></strong> Pour <strong><?= htmlspecialchars($capsule->destinataire) ?></strong>
 					</p>
-				<?php } ?>
 
-				<footer class="capsule__footer">
-					<span class="capsule__created">
-						Créée le <time><?= $capsule['date_creation'] ?></time>
-					</span>
-					<a href="/detail" class="capsule__link">
-						<?= $capsule['ouverte'] ? 'Lire la capsule' : 'Voir la capsule' ?>
-					</a>
-				</footer>
-			</article>
-		<?php } ?>
+					<!-- Message visible si ouverte, sinon temps restant -->
+					<?php if ($ouverte) { ?>
+						<p class="capsule__message"><?= htmlspecialchars($capsule->message) ?></p>
+					<?php } else { ?>
+						<p class="capsule__countdown">
+							Ouverture <time><?= tempsRestant($capsule->date_ouverture) ?></time>
+						</p>
+					<?php } ?>
 
-	</div>
+					<section class="capsule__footer">
+						<span class="capsule__created">
+							Créée le <time><?= date('d/m/Y', strtotime($capsule->date_creation)) ?></time>
+						</span>
+						<a href="/detail?id=<?= $capsule->id_capsule ?>" class="capsule__link">
+							<?= $ouverte ? 'Lire la capsule' : 'Voir la capsule' ?>
+						</a>
+						</section>
+				</article>
+			<?php } ?>
+		</div>
+	<?php } ?>
 </section>
 
 <?php
 render('default', true, [
 	'title' => 'Mur des capsules',
-	'css' => 'pages/mur',
+	'css' => 'mur',
 	'content' => ob_get_clean(),
 ]);
 ?>

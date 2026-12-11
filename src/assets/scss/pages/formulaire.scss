@@ -1,6 +1,7 @@
 @use '../abstracts' as *;
 
 .form-page {
+	width: 100%;
 	display: flex;
 	justify-content: center;
 }
@@ -9,10 +10,16 @@
 	@include card-surface;
 	width: 100%;
 	max-width: 580px;
-	padding: 1.5rem 1.2rem;
+	padding: 1.25rem 1rem;
 
 	@include tablette {
-		padding: 2rem 2rem;
+		max-width: 620px;
+		padding: 1.8rem 2rem;
+	}
+
+	@include desktop {
+		max-width: 680px;
+		padding: 2rem 2.5rem;
 	}
 
 	&__header {
@@ -20,13 +27,16 @@
 	}
 
 	&__title {
-		// font-family: ;
 		font-size: 1.5rem;
 		margin-bottom: 0.3rem;
 		color: $color-text;
 
 		@include tablette {
 			font-size: 1.7rem;
+		}
+
+		@include desktop {
+			font-size: 1.9rem;
 		}
 	}
 
@@ -53,29 +63,51 @@
 	}
 
 	&__group {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
 	}
 
 	&__label {
-		font-size: 0.8rem;
+		font-size: 0.85rem;
 		font-weight: 600;
 		color: $color-text;
 	}
 
 	&__input, &__select, &__textarea {
 		width: 100%;
+		min-width: 0;
+		max-width: 100%;
 		padding: 0.7rem 0.8rem;
-		background-color: $color-surface;
+		background-color: $color-surface-soft;
 		border: 1px solid $color-border;
 		border-radius: 8px;
+		font-family: inherit;
 		font-size: 0.9rem;
+		color: $color-text;
 	}
 
 	&__textarea {
 		resize: vertical;
 		min-height: 120px;
+	}
+
+	&__error {
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: #9b1c31;
+	}
+
+	&__alert {
+		padding: 0.8rem 1rem;
+		margin-bottom: 1rem;
+		background-color: #fde8ec;
+		border: 1px solid #f5b7c2;
+		border-radius: 8px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: #9b1c31;
 	}
 
 	&__notice {
@@ -90,9 +122,16 @@
 
 	&__actions {
 		margin-top: 0.2rem;
+		display: flex;
+		justify-content: center;
 
 		.btn-primary {
 			width: 100%;
+
+			@include tablette {
+				width: auto;
+				min-width: 260px;
+			}
 		}
 	}
 }

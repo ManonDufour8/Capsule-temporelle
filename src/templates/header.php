@@ -1,7 +1,7 @@
 <header class="site-header">
 	<div class="site-header__inner">
 		<a href="/" class="site-header__logo">
-		    <img class="site-header__icon" src="../assets/img/logo.jpeg" alt="Logo capsule temporelle">
+		    <img class="site-header__icon" src="/assets/img/logo.png" alt="Logo capsule temporelle">
 		</a>
 		<nav class="site-nav">
 			<ul class="site-nav__list">

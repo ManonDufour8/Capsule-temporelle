@@ -12,9 +12,10 @@
 		padding: 3rem 1rem 4rem;
 	}
 
-	&__visuel:empty {
-		display: none;
+	@include desktop {
+		padding: 4rem 1rem 4.5rem;
 	}
+
 
 	&__content {
 		max-width: 620px;
@@ -25,7 +26,6 @@
 	}
 
 	&__title {
-		// font-family: ;
 		font-size: 2rem;
 		color: $color-text;
 
@@ -66,7 +66,6 @@
 	border-top: 1px solid $color-border;
 
 	&__heading {
-		// font-family: ;
 		font-size: 1.5rem;
 		text-align: center;
 		margin-bottom: 2rem;
@@ -86,6 +85,10 @@
 	@include tablette {
 		grid-template-columns: repeat(3, 1fr);
 		gap: 1.5rem;
+	}
+
+	@include desktop {
+		gap: 2rem;
 	}
 
 	&__item {
